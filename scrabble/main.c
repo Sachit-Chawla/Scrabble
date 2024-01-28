@@ -19,8 +19,8 @@
 //}
 
 void placeWord(int n, char board[n][n], int x, int y, char direction, char *word) {
-    if (direction == 'H') {
 
+    if (direction == 'H') {
 
         for (int i = 0; i < strlen(word); i++) {
             board[x][y+i] = word[i];
@@ -42,10 +42,10 @@ int main() {
     scanf("%d", &n);
 
     char board[n][n]; // creates the board
-    for (int i = 0; i < n; i++) { // initiates all spaces with a period
-        for (int j = 0; j < n; j++) {
-            board[i][j] = '.';
-        }
+
+    for (int i = 0; i < n; ++i) {
+        memset(board[i], '.', sizeof board[i]);
+
     }
 
     printf("Enter the number of words to place: ");
@@ -78,14 +78,14 @@ int main() {
             continue; // Move to the next iteration
         }
 
-        placeWord(n, board, x, y, direction, word);
+        placeWord(n, board, y, x, direction, word);
 
 
     }
 
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
-            printf("%c ", board[i][j]);
+            printf("%c", board[i][j]);
         }
         printf("\n");
     }
