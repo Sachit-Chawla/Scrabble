@@ -1,49 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-//int canPlaceWord(int n, char board[n][n], int x, int y, char direction, char *word) {
-//    if ((direction == 'H' && (y + strlen(word) > n)) || (direction == 'V' && (x + strlen(word) > n))){
-//        printf("Invalid word placement: (%d,%d) %c, %s\n",y,x,direction,word);
-//        return 0;
-//    }  // Word extends past the edge
-//
-//    if (direction == 'H') {
-//        for (int i = 0; i < strlen(word); i++) {
-//            if (board[x][y + i] != '.' && board[x][y + i] != word[i]){
-//                printf("Invalid word placement: (%d,%d) %c, %s\n", y, x, direction, word);
-//                return 0;
-//            }
-//        }
-//    }
-//    else if (direction == 'V') {
-//        for (int i = 0; i < strlen(word); i++) {
-//            if (board[x + i][y] != '.' && board[x + i][y] != word[i]) {
-//                printf("Invalid word placement: (%d,%d) %c, %s\n", y, x, direction, word);
-//                return 0;
-//            }
-//        }
-//    }
-//
-//    return 1;
-//}
 
-
-void placeWord(int n, char board[n][n], int x, int y, char direction, char *word) {
-
-   // if (canPlaceWord(n, board, x, y, direction, word)==1) {
-        if (direction == 'H') {
-
-            for (int i = 0; i < strlen(word); i++) {
-                board[x][y + i] = word[i];
-            }
-        }
-        if (direction == 'V') {
-            for (int i = 0; i < strlen(word); i++) {
-                board[x + i][y] = word[i];
-            }
-        }
-    }
-//}
 
 
 int main() {
@@ -63,36 +21,133 @@ int main() {
 
 
     for (int i = 0; i < W; i++) {
-        scanf("%d %d %c %s", &y, &x, &direction, word); // takes input for the word and its direction
+        scanf("%d %d %c %s", &x, &y, &direction, word); // takes input for the word and its direction
 
         if (x < 0 || x >= n) { // checks for 0 <= x < n
             continue; // Move to the next iteration
+
         }
 
         if (y < 0 || y >= n) { // checks for 0 <= y < n
             continue; // Move to the next iteration
+
         }
 
         if (direction != 'H' && direction != 'V') { // checks if direction char is H or V
             continue; // Move to the next iteration
+
         }
 
-        if (strlen(word) < 2) { // checks for word length if two or more
+        if (strlen(word) < 1) { // checks for word length if two or more
+
             continue; // Move to the next iteration
         }
+        for (int j = 0; j < strlen(word); j++) {
+            if(word[j]>='a' && word[j]<='z')
+                continue;
 
-        placeWord(n, board, x, y, direction, word);
+        }
+
+        if ((direction == 'V' && (y + strlen(word) > n)) || (direction == 'H' && (x + strlen(word) > n))){
+            printf("Invalid word placement: (%d,%d) %c, %s\n",x,y,direction,word);
+            continue;
+        }  // Word extends past the edge
+
+        int flag;
+
+        if(i!=0) {
+
+            for (int j = 0; j < strlen(word) && flag!=0 ; j++) {
+                if(direction=='H'){
+                    if (board[x + j][y] != word[j]) {
+                        flag = 1;
+                        continue;
+                    }
+                }
+                if (direction=='V'){
+                    if(board[x][y + j] != word[j]) {
+                        flag=1;
+                        continue;
+                    }
+                }
+                flag = 0;
+            }
+            if(flag==1) {
+                printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, direction, word);
+                continue;
+            }
+
+        }
 
 
-    }
+
+
+        if (direction == 'H') {
+
+                for (int i =0; i< strlen(word);i++) {
+                    board[x+i][y] = word[i];
+                }
+        }
+        if (direction == 'V') {
+                for (int i =0;i< strlen(word);i++) {
+                    board[x][y+i] = word[i];
+                }
+            }
+
+        }
+
     scanf("%d", &f);
 
-    for (int i = 0; i < n-1; i++) {
+    for (int i = 0;i < n;i++) {
         for (int j = 0; j < n; j++) {
-            printf("%c", board[i][j]);
+            printf("%c", board[j][i]);
         }
         printf("\n");
     }
+//    for (int i = 0; i < f; i++) {
+//        int B, A, canplace=0;
+//        char letter;
 
-    return 0;
-}
+  //      scanf("%d %c %d", &B, &letter, &A);
+//
+//        for (int j = 0; j < n; j++) {
+//            for (int k = 0; k < n; k++) {
+//                if(board[k][j]== letter){
+//                    if(k+A < n && k-B>=0 ) {
+//                        for (int l = 0; l < A; l++) {
+//                            if (board[k + l][j] != '.')
+//                                canplace = 1;
+//                        }
+//                        for (int l = 0; l < B; l++) {
+//                            if (board[k - l][j] != '.')
+//                                canplace = 1;
+//
+//                        }
+//                        if (canplace == 0) {
+//                        printf("Place horizontally at (%d,%d)\n", k, j);
+//                        }
+//                    }
+//                    canplace=0;
+//
+//                    if (j-B >= 0 && j+A < n ) {
+//                        for (int l = 0; l < A; l++) {
+//                            if(board[k][j+l]!='.')
+//                                canplace=1;
+//                        }
+//                        for (int l = 0; l < B; l++) {
+//                            if(board[k][j-l]!='.')
+//                                canplace=1;
+//
+//                        }
+//                        if(canplace==0)
+//                        printf("Place vertically at (%d,%d)", k,j);
+//                    }
+//                }
+//            }
+//
+//        }
+
+    }
+
+
+
