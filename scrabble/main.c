@@ -32,7 +32,8 @@ int main() {
             if (word[j] >= 'a' && word[j] <= 'z')
                 continue;
 
-        if ((inputDirection == 'V' && (y + strlen(word) > n)) || (inputDirection == 'H' && (x + strlen(word) > n))) {// checks if Word extends past the edge
+        if ((inputDirection == 'V' && (y + strlen(word) > n))
+        || (inputDirection == 'H' && (x + strlen(word) > n))) {// checks if Word extends past the edge
             printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, inputDirection, word);
             continue;
         }
@@ -111,14 +112,12 @@ int main() {
                         }
                     }
                     if ((j + A < n && j - B >= 0)) {// vertically checks if crosses the board
-
                         while (j - above - 1 >= 0 && board[j - above - 1][k] == '.') {// check for free spaces above of the letter
                             above++;
                         }
                         while (j + below + 1 < n && board[j + below + 1][k] == '.') {//check for free spaces below of the letter
                             below++;
                         }
-
                     }
                     if (right >= A && left >= B) {
                         direction = "horizontally";
