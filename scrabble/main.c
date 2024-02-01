@@ -3,9 +3,8 @@
 
 
 int main() {
-    int n, W, x, y, f = 0;
-    char d;
-    char word[100];
+    int n, W, x, y, f = 0, flag;
+    char inputDirection, word[100];
     char* direction="";
 
 
@@ -19,51 +18,35 @@ int main() {
     }
 
     for (int i = 0; i < W; i++) {
-        scanf("%d %d %c %s", &x, &y, &d, word); // takes input for the word and its direction
+        scanf("%d %d %c %s", &x, &y, &inputDirection, word); // takes input for the word and its direction
 
-        if (x < 0 || x >= n) { // checks for 0 <= x < n
-            continue; // Move to the next iteration
-
-        }
-
-        if (y < 0 || y >= n) { // checks for 0 <= y < n
-            continue; // Move to the next iteration
-
-        }
-
-        if (d != 'H' && d != 'V') { // checks if direction char is H or V
-            continue; // Move to the next iteration
-
-        }
-
-        if (strlen(word) < 1) { // checks for word length if one or more
-
-            continue; // Move to the next iteration
-        }
-        for (int j = 0; j < strlen(word); j++) {
+        if (x < 0 || x >= n)  // checks for 0 <= x < n
+            continue;
+        if (y < 0 || y >= n) // checks for 0 <= y < n
+             continue;
+        if (inputDirection != 'H' && inputDirection != 'V') // checks if direction char is H or V
+            continue;
+        if (strlen(word) < 1) // checks for word length if one or more
+            continue;
+        for (int j = 0; j < strlen(word); j++) // check if the word is a lower case letter
             if (word[j] >= 'a' && word[j] <= 'z')
                 continue;
 
+        if ((inputDirection == 'V' && (y + strlen(word) > n)) || (inputDirection == 'H' && (x + strlen(word) > n))) {// checks if Word extends past the edge
+            printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, inputDirection, word);
+            continue;
         }
 
-        if ((d == 'V' && (y + strlen(word) > n)) || (d == 'H' && (x + strlen(word) > n))) {
-            printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, d, word);
-            continue; // Word extends past the edge
-        }
-
-        int flag;
-
-        if (i != 0) {
-
+        if (i != 0) { // skips the first word and starts from second word to be placed
             for (int j = 0; j < strlen(word) && flag != 0; j++) {
-                if (d == 'H') {
+                if (inputDirection == 'H') {
                     if (board[x + j][y] != word[j]) {//
                         flag = 1;
                         continue;
                         // if it crosses horizontal
                     }
                 }
-                if (d == 'V') {
+                if (inputDirection == 'V') {
                     if (board[x][y + j] != word[j]) {
                         flag = 1;
                         continue;
@@ -73,25 +56,22 @@ int main() {
                 flag = 0;// flags if it doesnt cross one or more letters
             }
             if (flag == 1) {
-                printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, d, word);
+                printf("Invalid word placement: (%d,%d) %c, %s\n", x, y, inputDirection, word);
                 continue;
             }
-
         }
 
-
-        if (d == 'H') {
-
+        // This code segment is to place the word either H or V
+        if (inputDirection == 'H') {
             for (int i = 0; i < strlen(word); i++) {
                 board[x + i][y] = word[i]; // it places horizontally
             }
         }
-        if (d == 'V') {
+        if (inputDirection == 'V') {
             for (int i = 0; i < strlen(word); i++) {
                 board[x][y + i] = word[i];// places vertically
             }
         }
-
     }
 
     // scans for f
@@ -100,14 +80,14 @@ int main() {
 
     // prints the board
 
-    for (int i = 0; i < n; i++) {
+    for(int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             printf("%c", board[j][i]);
         }
         printf("\n");
     }
 
-    for (int i = 0; i < f; i++) {
+    for (int i = 0; i < f; i++) { // takes f inputs of all words to be placed
         int B, A;
         char letter;
 
@@ -118,7 +98,7 @@ int main() {
                 if (board[k][j] == letter) {
 
                     //this program goes column wise checks if the word has spaces above, below, left and right and then prints it
-                    //sinces it goes column wise it automatically checks Y and then X
+                    //since it goes column wise it automatically checks Y2 < Y1 and if Y1==Y2 and then X2<X1
 
                     int above = 0, below = 0 ,left = 0, right = 0;
                     if ((k + A < n && k - B >= 0)) {// horizontally checks if crosses the board
@@ -142,7 +122,6 @@ int main() {
                     }
                     if (right >= A && left >= B) {
                         direction = "horizontally";
-
                     }
                     if (above >= B && below >= A) {
                         direction = "vertically";
